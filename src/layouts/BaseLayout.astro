@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Miyu Crochet — Handmade Amigurumi & Custom Crochet',
+  description = 'Custom handmade crochet amigurumi and accessories crafted to order by Miyu Crochet.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/shop', label: 'Shop' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const isActive = (href: string): boolean => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen flex flex-col bg-cream text-ink antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-cream"
+    >
+      Skip to content
+    </a>
+
+    <header class="border-b border-border bg-cream/90 backdrop-blur-sm sticky top-0 z-30">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <a
+          href="/"
+          class="text-lg font-semibold tracking-tight text-ink hover:text-clay transition-colors"
+        >
+          Miyu Crochet
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={[
+                  'text-sm font-medium transition-colors',
+                  isActive(link.href)
+                    ? 'text-clay underline decoration-2 underline-offset-8'
+                    : 'text-muted hover:text-ink',
+                ]}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border bg-linen/60">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>&copy; {new Date().getFullYear()} Miyu Crochet. Handmade to order.</p>
+        <div class="flex items-center gap-5">
+          <a href="/shop" class="hover:text-ink transition-colors">Shop</a>
+          <a href="/about" class="hover:text-ink transition-colors">About</a>
+          <a href="/contact" class="hover:text-ink transition-colors">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

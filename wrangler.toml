@@ -1,0 +1,17 @@
+name = "miyu-crochet"
+account_id = "0d3e12ac8d67e5b4eb27025316924a6e"
+compatibility_date = "2026-12-11"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "miyu-crochet-db"
+database_id = "0d3103e1-2b55-4b6e-a635-50607fb3d8ef"
+migrations_dir = "migrations"
+
+# Future media storage note:
+# If product/reference uploads outgrow static public/img assets, add an R2 bucket binding here:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "miyu-crochet-media"
