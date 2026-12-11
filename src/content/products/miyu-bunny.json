@@ -1,0 +1,12 @@
+{
+  "id": "miyu-bunny",
+  "name": "Miyu Bunny Amigurumi",
+  "category": "Amigurumi",
+  "description": "Soft hand-crocheted cotton bunny standing approx. 20 cm tall, finished with safety eyes and a removable woven scarf. Available in custom yarn palettes.",
+  "images": ["/img/miyu-bunny.jpg"],
+  "basePrice": 42,
+  "currency": "USD",
+  "customizable": true,
+  "leadTimeDays": 7,
+  "active": true
+}

@@ -1,0 +1,12 @@
+{
+  "id": "sage-frog-pouch",
+  "name": "Sage Frog Drawstring Pouch",
+  "category": "Accessories",
+  "description": "Compact crochet coin and AirPods pouch with hand-embroidered eyes and a smooth drawstring closure. Ideal for keys, earbuds, or small keepsakes.",
+  "images": ["/img/sage-frog-pouch.jpg"],
+  "basePrice": 28,
+  "currency": "USD",
+  "customizable": true,
+  "leadTimeDays": 5,
+  "active": true
+}

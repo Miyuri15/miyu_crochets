@@ -1,0 +1,12 @@
+{
+  "id": "custom-daisy-coasters",
+  "name": "Daisy Coaster Set (Custom)",
+  "category": "Home & Gifts",
+  "description": "Set of cotton daisy-shaped crochet coasters made to order in your chosen flower and petal colors. Great for gifting or table styling.",
+  "images": ["/img/daisy-coasters.jpg"],
+  "basePrice": null,
+  "currency": "USD",
+  "customizable": true,
+  "leadTimeDays": 5,
+  "active": true
+}

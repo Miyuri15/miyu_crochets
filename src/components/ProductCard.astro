@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPriceLabel } from '../lib/format';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { name, category, images, basePrice, currency, customizable } = product.data;
+const priceLabel = formatPriceLabel(basePrice, currency);
+const primaryImage = images[0];
+---
+
+<article class="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white/70 transition-colors hover:border-clay/50">
+  <a href={`/shop/${product.id}`} class="block overflow-hidden bg-linen aspect-square">
+    <img
+      src={primaryImage}
+      alt={name}
+      loading="lazy"
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  </a>
+
+  <div class="flex flex-1 flex-col justify-between p-4 sm:p-5">
+    <div>
+      <div class="flex items-center justify-between gap-2 text-xs text-muted">
+        <span class="uppercase tracking-wider">{category}</span>
+        {customizable && (
+          <span class="rounded-full bg-linen px-2 py-0.5 text-[11px] font-medium text-ink">
+            Customizable
+          </span>
+        )}
+      </div>
+
+      <h2 class="mt-2 text-base font-semibold text-ink">
+        <a
+          href={`/shop/${product.id}`}
+          class="hover:text-clay transition-colors focus:outline-none focus-visible:underline"
+        >
+          {name}
+        </a>
+      </h2>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between border-t border-border/70 pt-3">
+      <span class="text-sm font-medium text-ink">{priceLabel}</span>
+      <a
+        href={`/shop/${product.id}`}
+        class="text-sm font-medium text-clay hover:text-clay-dark transition-colors"
+      >
+        View details &rarr;
+      </a>
+    </div>
+  </div>
+</article>

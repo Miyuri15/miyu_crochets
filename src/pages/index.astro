@@ -3,15 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Miyu Crochet — Handmade Amigurumi & Custom Crochet">
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
     <p class="text-sm font-medium uppercase tracking-widest text-clay">
       Handmade to order
     </p>
-    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
       Miyu Crochet
     </h1>
-    <p class="mt-4 max-w-xl text-base text-muted">
-      Custom crochet amigurumi and accessories. Catalog and inquiry builder coming next.
+    <p class="mt-4 max-w-xl text-base text-muted sm:text-lg">
+      Custom amigurumi and crochet accessories stitched with care. Browse our catalog to build a custom inquiry selection.
     </p>
+    <div class="mt-8">
+      <a
+        href="/shop"
+        class="inline-flex items-center justify-center rounded-xl bg-clay px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-clay-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+      >
+        Browse the Shop &rarr;
+      </a>
+    </div>
   </section>
 </BaseLayout>
